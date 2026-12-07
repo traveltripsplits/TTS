@@ -1,0 +1,2314 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TravelTripSplits v4.1.6 — Group Travel Expense &amp; Invite Hub</title>
+  <meta name="description" content="Split group travel expenses in INR without awkward math. Download TravelTripSplits v4.1.6 for Android, settle in 1-tap via UPI, map visited states &amp; countries, and join trips with your invite code.">
+  <meta name="theme-color" content="#047857">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <style data-stitch-css-vh="702e48964d467982===
+    :root {
+      --bg-canvas: #F6F9F8;
+      --mint-glow: #D1FAE5;
+      --surface-glass: rgba(255, 255, 255, 0.92);
+      --surface-solid: #FFFFFF;
+      --primary: #047857;
+      --primary-hover: #065F46;
+      --primary-soft: #ECFDF5;
+      --primary-border: rgba(4, 120, 87, 0.22);
+      --slate-900: #0F172A;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748B;
+      --border-subtle: rgba(15, 23, 42, 0.08);
+      --shadow-card: 0 10px 30px -10px rgba(15, 23, 42, 0.07), 0 1px 3px rgba(15, 23, 42, 0.04);
+      --shadow-cta: 0 12px 24px -8px rgba(4, 120, 87, 0.35);
+      --font-sans: &#39;Inter&#39;, -apple-system, BlinkMacSystemFont, &#39;Segoe UI&#39;, Roboto, sans-serif;
+      --font-mono: &#39;JetBrains Mono&#39;, &#39;SFMono-Regular&#39;, Menlo, Monaco, Consolas, monospace;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --max-w: 1040px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      color: var(--slate-900);
+      background-color: var(--bg-canvas);
+      background-image:
+        radial-gradient(circle at 12% 6%, rgba(209, 250, 229, 0.85) 0%, rgba(209, 250, 229, 0) 42%),
+        radial-gradient(circle at 88% 16%, rgba(209, 250, 229, 0.65) 0%, rgba(209, 250, 229, 0) 38%),
+        radial-gradient(circle at 50% 85%, rgba(209, 250, 229, 0.45) 0%, rgba(209, 250, 229, 0) 45%);
+      background-attachment: fixed;
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input {
+      font-family: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin-inline: auto;
+      padding-inline: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding-inline: 24px;
+      }
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 1. Top Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .navbar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-block: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 48px;
+    }
+
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      letter-spacing: -0.02em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 14px -4px rgba(4, 120, 87, 0.35);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .brand-name {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--slate-900);
+      letter-spacing: -0.015em;
+    }
+
+    .brand-pill {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      padding: 2px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 48px;
+      padding-inline: 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--slate-700);
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-link:hover,
+    .nav-link:focus-visible {
+      background: var(--primary-soft);
+      color: var(--primary);
+      outline: none;
+    }
+
+    /* Main spacing */
+    main {
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
+      padding-block: 32px 64px;
+    }
+
+    @media (min-width: 768px) {
+      main {
+        gap: 64px;
+        padding-block: 48px 80px;
+      }
+    }
+
+    /* Glassmorphic Card Base */
+    .glass-card {
+      background: var(--surface-glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+    }
+
+    /* 2. Hero Section */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    @media (min-width: 860px) {
+      .hero-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 36px;
+      }
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 18px;
+    }
+
+    .version-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface-solid);
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      box-shadow: 0 2px 8px rgba(4, 120, 87, 0.06);
+    }
+
+    .version-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 4.5vw, 2.85rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      color: var(--slate-900);
+      text-wrap: balance;
+    }
+
+    .hero-summary {
+      font-size: 1.0625rem;
+      color: var(--slate-600);
+      max-width: 58ch;
+      text-wrap: pretty;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      width: 100%;
+      padding-top: 4px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 50px;
+      padding: 12px 20px;
+      border-radius: var(--radius-md);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      text-align: center;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn:focus-visible {
+      outline: 3px solid rgba(4, 120, 87, 0.35);
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-cta);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface-solid);
+      color: var(--slate-900);
+      border-color: rgba(15, 23, 42, 0.14);
+    }
+
+    .btn-secondary:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      color: var(--primary);
+    }
+
+    .btn-soft {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: var(--primary-border);
+    }
+
+    .btn-soft:hover {
+      background: #D1FAE5;
+    }
+
+    @media (max-width: 520px) {
+      .hero-actions .btn {
+        width: 100%;
+      }
+    }
+
+    /* Hero Snapshot Card */
+    .snapshot-card {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      border: 1px solid var(--primary-border);
+    }
+
+    .snapshot-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .snapshot-trip {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .snapshot-trip-name {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--slate-900);
+    }
+
+    .snapshot-trip-meta {
+      font-size: 0.8125rem;
+      color: var(--slate-500);
+    }
+
+    .snapshot-status {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+      white-space: nowrap;
+    }
+
+    .snapshot-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .snapshot-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(246, 249, 248, 0.85);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .snapshot-row-label {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .snapshot-row-title {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--slate-900);
+    }
+
+    .snapshot-row-sub {
+      font-size: 0.75rem;
+      color: var(--slate-500);
+    }
+
+    .snapshot-amount {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .snapshot-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 4px;
+      font-size: 0.8125rem;
+      color: var(--slate-600);
+    }
+
+    .upi-chips {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .upi-chip {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 3px 7px;
+      border-radius: 6px;
+      background: var(--surface-solid);
+      border: 1px solid var(--border-subtle);
+      color: var(--slate-700);
+    }
+
+    /* 3. Interactive Trip Invite Join Card */
+    .invite-card {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      border: 1px solid var(--primary-border);
+    }
+
+    @media (min-width: 768px) {
+      .invite-card {
+        padding: 32px;
+      }
+    }
+
+    .invite-banner {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+      padding: 18px 20px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 100%);
+      border: 1px solid rgba(4, 120, 87, 0.35);
+    }
+
+    .invite-banner.is-visible {
+      display: flex;
+    }
+
+    @media (min-width: 640px) {
+      .invite-banner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .invite-banner-left {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .invite-banner-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #064E3B;
+    }
+
+    .invite-banner-code {
+      font-family: var(--font-mono);
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      text-transform: uppercase;
+    }
+
+    .invite-header {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .section-title {
+      font-size: clamp(1.375rem, 2.5vw, 1.75rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--slate-900);
+    }
+
+    .section-subtitle {
+      font-size: 0.9375rem;
+      color: var(--slate-600);
+      max-width: 65ch;
+    }
+
+    .invite-controls {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 768px) {
+      .invite-controls {
+        grid-template-columns: 1fr auto;
+        align-items: stretch;
+      }
+    }
+
+    .invite-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-solid);
+      border: 1.5px solid rgba(15, 23, 42, 0.16);
+      border-radius: var(--radius-md);
+      padding: 4px 6px 4px 14px;
+      min-height: 54px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .invite-input-wrap:focus-within {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(4, 120, 87, 0.16);
+    }
+
+    .invite-input {
+      width: 100%;
+      min-width: 0;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-family: var(--font-mono);
+      font-size: 1.0625rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--slate-900);
+      min-height: 44px;
+    }
+
+    #inline-copy-btn {
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .invite-input::placeholder {
+      color: var(--slate-500);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+    }
+
+    .invite-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    @media (max-width: 639px) {
+      .invite-btn-row .btn {
+        width: 100%;
+      }
+    }
+
+    /* 4. Key App Features Grid */
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 920px) {
+      .features-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+    }
+
+    .feature-card {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      height: 100%;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary-border);
+    }
+
+    .feature-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .feature-title {
+      font-size: 1.0625rem;
+      font-weight: 700;
+      color: var(--slate-900);
+      letter-spacing: -0.01em;
+    }
+
+    .feature-desc {
+      font-size: 0.9rem;
+      color: var(--slate-600);
+      line-height: 1.55;
+    }
+
+    /* 5. Membership Plans Summary Strip */
+    .plans-card {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .plans-card {
+        padding: 32px;
+      }
+    }
+
+    .plans-top {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    @media (min-width: 768px) {
+      .plans-top {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+    }
+
+    .free-plan-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    .plans-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 560px) {
+      .plans-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 860px) {
+      .plans-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .plan-tier {
+      padding: 18px;
+      border-radius: var(--radius-md);
+      background: var(--surface-solid);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .plan-tier.is-featured {
+      background: linear-gradient(180deg, #ECFDF5 0%, #FFFFFF 100%);
+      border-color: var(--primary);
+      box-shadow: 0 6px 18px -6px rgba(4, 120, 87, 0.2);
+    }
+
+    .plan-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .plan-name {
+      font-size: 0.9375rem;
+      font-weight: 700;
+      color: var(--slate-900);
+    }
+
+    .plan-tag {
+      font-size: 0.6875rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .plan-price {
+      font-family: var(--font-mono);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .plan-note {
+      font-size: 0.8125rem;
+      color: var(--slate-600);
+    }
+
+    /* 6. 3-Step Quick Install Guide */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .steps-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+    }
+
+    .step-card {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--slate-900);
+      color: #FFFFFF;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.9375rem;
+    }
+
+    .step-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--slate-900);
+    }
+
+    .step-desc {
+      font-size: 0.9rem;
+      color: var(--slate-600);
+    }
+
+    .inline-code {
+      font-family: var(--font-mono);
+      font-size: 0.82em;
+      background: rgba(15, 23, 42, 0.06);
+      padding: 2px 6px;
+      border-radius: 6px;
+      color: var(--slate-900);
+      word-break: break-word;
+    }
+
+    /* 7. Footer */
+    .footer {
+      border-top: 1px solid var(--border-subtle);
+      background: var(--surface-glass);
+      padding-block: 24px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+
+    @media (min-width: 640px) {
+      .footer-inner {
+        flex-direction: row;
+        align-items: center;
+      }
+    }
+
+    .footer-brand {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--slate-700);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .footer-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 48px;
+      padding-inline: 10px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--primary);
+      border-radius: var(--radius-sm);
+    }
+
+    .footer-link:hover {
+      background: var(--primary-soft);
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translate(-50%, 16px);
+      background: var(--slate-900);
+      color: #FFFFFF;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      max-width: calc(100vw - 32px);
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+  ">
+    :root {
+      --bg-canvas: #F6F9F8;
+      --mint-glow: #D1FAE5;
+      --surface-glass: rgba(255, 255, 255, 0.92);
+      --surface-solid: #FFFFFF;
+      --primary: #047857;
+      --primary-hover: #065F46;
+      --primary-soft: #ECFDF5;
+      --primary-border: rgba(4, 120, 87, 0.22);
+      --slate-900: #0F172A;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748B;
+      --border-subtle: rgba(15, 23, 42, 0.08);
+      --shadow-card: 0 10px 30px -10px rgba(15, 23, 42, 0.07), 0 1px 3px rgba(15, 23, 42, 0.04);
+      --shadow-cta: 0 12px 24px -8px rgba(4, 120, 87, 0.35);
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --max-w: 1040px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      color: var(--slate-900);
+      background-color: var(--bg-canvas);
+      background-image:
+        radial-gradient(circle at 12% 6%, rgba(209, 250, 229, 0.85) 0%, rgba(209, 250, 229, 0) 42%),
+        radial-gradient(circle at 88% 16%, rgba(209, 250, 229, 0.65) 0%, rgba(209, 250, 229, 0) 38%),
+        radial-gradient(circle at 50% 85%, rgba(209, 250, 229, 0.45) 0%, rgba(209, 250, 229, 0) 45%);
+      background-attachment: fixed;
+      line-height: 1.6;
+      min-height: 1024px;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input {
+      font-family: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin-inline: auto;
+      padding-inline: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding-inline: 24px;
+      }
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 1. Top Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .navbar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-block: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 48px;
+    }
+
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      letter-spacing: -0.02em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 14px -4px rgba(4, 120, 87, 0.35);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .brand-name {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--slate-900);
+      letter-spacing: -0.015em;
+    }
+
+    .brand-pill {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      padding: 2px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 48px;
+      padding-inline: 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--slate-700);
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-link:hover,
+    .nav-link:focus-visible {
+      background: var(--primary-soft);
+      color: var(--primary);
+      outline: none;
+    }
+
+    /* Main spacing */
+    main {
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
+      padding-block: 32px 64px;
+    }
+
+    @media (min-width: 768px) {
+      main {
+        gap: 64px;
+        padding-block: 48px 80px;
+      }
+    }
+
+    /* Glassmorphic Card Base */
+    .glass-card {
+      background: var(--surface-glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+    }
+
+    /* 2. Hero Section */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    @media (min-width: 860px) {
+      .hero-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 36px;
+      }
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 18px;
+    }
+
+    .version-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface-solid);
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      box-shadow: 0 2px 8px rgba(4, 120, 87, 0.06);
+    }
+
+    .version-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 4.5vw, 2.85rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      color: var(--slate-900);
+      text-wrap: balance;
+    }
+
+    .hero-summary {
+      font-size: 1.0625rem;
+      color: var(--slate-600);
+      max-width: 58ch;
+      text-wrap: pretty;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      width: 100%;
+      padding-top: 4px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 50px;
+      padding: 12px 20px;
+      border-radius: var(--radius-md);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      text-align: center;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn:focus-visible {
+      outline: 3px solid rgba(4, 120, 87, 0.35);
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-cta);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface-solid);
+      color: var(--slate-900);
+      border-color: rgba(15, 23, 42, 0.14);
+    }
+
+    .btn-secondary:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      color: var(--primary);
+    }
+
+    .btn-soft {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: var(--primary-border);
+    }
+
+    .btn-soft:hover {
+      background: #D1FAE5;
+    }
+
+    @media (max-width: 520px) {
+      .hero-actions .btn {
+        width: 100%;
+      }
+    }
+
+    /* Hero Snapshot Card */
+    .snapshot-card {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      border: 1px solid var(--primary-border);
+    }
+
+    .snapshot-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .snapshot-trip {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .snapshot-trip-name {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--slate-900);
+    }
+
+    .snapshot-trip-meta {
+      font-size: 0.8125rem;
+      color: var(--slate-500);
+    }
+
+    .snapshot-status {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+      white-space: nowrap;
+    }
+
+    .snapshot-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .snapshot-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(246, 249, 248, 0.85);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .snapshot-row-label {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .snapshot-row-title {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--slate-900);
+    }
+
+    .snapshot-row-sub {
+      font-size: 0.75rem;
+      color: var(--slate-500);
+    }
+
+    .snapshot-amount {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .snapshot-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 4px;
+      font-size: 0.8125rem;
+      color: var(--slate-600);
+    }
+
+    .upi-chips {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .upi-chip {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 3px 7px;
+      border-radius: 6px;
+      background: var(--surface-solid);
+      border: 1px solid var(--border-subtle);
+      color: var(--slate-700);
+    }
+
+    /* 3. Interactive Trip Invite Join Card */
+    .invite-card {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      border: 1px solid var(--primary-border);
+    }
+
+    @media (min-width: 768px) {
+      .invite-card {
+        padding: 32px;
+      }
+    }
+
+    .invite-banner {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+      padding: 18px 20px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 100%);
+      border: 1px solid rgba(4, 120, 87, 0.35);
+    }
+
+    .invite-banner.is-visible {
+      display: flex;
+    }
+
+    @media (min-width: 640px) {
+      .invite-banner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .invite-banner-left {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .invite-banner-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #064E3B;
+    }
+
+    .invite-banner-code {
+      font-family: var(--font-mono);
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      text-transform: uppercase;
+    }
+
+    .invite-header {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .section-title {
+      font-size: clamp(1.375rem, 2.5vw, 1.75rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--slate-900);
+    }
+
+    .section-subtitle {
+      font-size: 0.9375rem;
+      color: var(--slate-600);
+      max-width: 65ch;
+    }
+
+    .invite-controls {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 768px) {
+      .invite-controls {
+        grid-template-columns: 1fr auto;
+        align-items: stretch;
+      }
+    }
+
+    .invite-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-solid);
+      border: 1.5px solid rgba(15, 23, 42, 0.16);
+      border-radius: var(--radius-md);
+      padding: 4px 6px 4px 14px;
+      min-height: 54px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .invite-input-wrap:focus-within {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(4, 120, 87, 0.16);
+    }
+
+    .invite-input {
+      width: 100%;
+      min-width: 0;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-family: var(--font-mono);
+      font-size: 1.0625rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--slate-900);
+      min-height: 44px;
+    }
+
+    #inline-copy-btn {
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .invite-input::placeholder {
+      color: var(--slate-500);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+    }
+
+    .invite-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    @media (max-width: 639px) {
+      .invite-btn-row .btn {
+        width: 100%;
+      }
+    }
+
+    /* 4. Key App Features Grid */
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 920px) {
+      .features-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+    }
+
+    .feature-card {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      height: 100%;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary-border);
+    }
+
+    .feature-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .feature-title {
+      font-size: 1.0625rem;
+      font-weight: 700;
+      color: var(--slate-900);
+      letter-spacing: -0.01em;
+    }
+
+    .feature-desc {
+      font-size: 0.9rem;
+      color: var(--slate-600);
+      line-height: 1.55;
+    }
+
+    /* 5. Membership Plans Summary Strip */
+    .plans-card {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .plans-card {
+        padding: 32px;
+      }
+    }
+
+    .plans-top {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    @media (min-width: 768px) {
+      .plans-top {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+    }
+
+    .free-plan-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    .plans-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 560px) {
+      .plans-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 860px) {
+      .plans-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .plan-tier {
+      padding: 18px;
+      border-radius: var(--radius-md);
+      background: var(--surface-solid);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .plan-tier.is-featured {
+      background: linear-gradient(180deg, #ECFDF5 0%, #FFFFFF 100%);
+      border-color: var(--primary);
+      box-shadow: 0 6px 18px -6px rgba(4, 120, 87, 0.2);
+    }
+
+    .plan-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .plan-name {
+      font-size: 0.9375rem;
+      font-weight: 700;
+      color: var(--slate-900);
+    }
+
+    .plan-tag {
+      font-size: 0.6875rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .plan-price {
+      font-family: var(--font-mono);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .plan-note {
+      font-size: 0.8125rem;
+      color: var(--slate-600);
+    }
+
+    /* 6. 3-Step Quick Install Guide */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .steps-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+    }
+
+    .step-card {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--slate-900);
+      color: #FFFFFF;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.9375rem;
+    }
+
+    .step-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--slate-900);
+    }
+
+    .step-desc {
+      font-size: 0.9rem;
+      color: var(--slate-600);
+    }
+
+    .inline-code {
+      font-family: var(--font-mono);
+      font-size: 0.82em;
+      background: rgba(15, 23, 42, 0.06);
+      padding: 2px 6px;
+      border-radius: 6px;
+      color: var(--slate-900);
+      word-break: break-word;
+    }
+
+    /* 7. Footer */
+    .footer {
+      border-top: 1px solid var(--border-subtle);
+      background: var(--surface-glass);
+      padding-block: 24px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+
+    @media (min-width: 640px) {
+      .footer-inner {
+        flex-direction: row;
+        align-items: center;
+      }
+    }
+
+    .footer-brand {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--slate-700);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .footer-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 48px;
+      padding-inline: 10px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--primary);
+      border-radius: var(--radius-sm);
+    }
+
+    .footer-link:hover {
+      background: var(--primary-soft);
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translate(-50%, 16px);
+      background: var(--slate-900);
+      color: #FFFFFF;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      max-width: calc(100vw - 32px);
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+  </style>
+</head>
+<body>
+  <!-- 1. Top Navbar -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="#download" class="brand" aria-label="TravelTripSplits Home">
+        <span class="brand-badge">TTS</span>
+        <span class="brand-text">
+          <span class="brand-title-row">
+            <span class="brand-name">TravelTripSplits <span class="mono">v4.1.6</span></span>
+            <span class="brand-pill">Android App + Trip Invite Hub</span>
+          </span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#download" class="nav-link">Download APK</a>
+        <a href="#features" class="nav-link">Features</a>
+        <a href="#join-trip" class="nav-link">Join Trip</a>
+        <a href="#plans" class="nav-link">Plans</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 2. Hero Section -->
+    <section id="download" class="hero-grid" aria-labelledby="hero-heading">
+      <div class="hero-copy">
+        <div class="version-badge">
+          <span class="version-dot" aria-hidden="true"></span>
+          <span class="mono">v4.1.6</span> • Android 8.0+ • Verified Build
+        </div>
+
+        <h1 id="hero-heading" class="hero-title">
+          Split Group Travel Expenses Without Awkward Math.
+        </h1>
+
+        <p class="hero-summary">
+          TravelTripSplits lets travelers organize group trips, track shared expenses in INR (equal, exact, percentage, or shares), discover installed UPI apps for 1-tap settlement, map every visited city and state on official India &amp; World vector maps, and coordinate upcoming trip RSVPs separately from settled trips.
+        </p>
+
+        <div class="hero-actions">
+          <a href="./TravelTripSplits-v4.1.6.apk" download="TravelTripSplits-v4.1.6.apk" class="btn btn-primary">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            Download Android APK (v4.1.6)
+          </a>
+
+          <a href="traveltripsplits://join" id="hero-open-app" class="btn btn-secondary">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+              <line x1="12" y1="18" x2="12.01" y2="18"></line>
+            </svg>
+            Open Installed App
+          </a>
+        </div>
+      </div>
+
+      <!-- Crisp Live Trip Ledger Preview -->
+      <aside class="glass-card snapshot-card" aria-label="Sample Trip Ledger Preview">
+        <div class="snapshot-header">
+          <div class="snapshot-trip">
+            <span class="snapshot-trip-name">Coorg &amp; Gokarna Roadtrip</span>
+            <span class="snapshot-trip-meta">5 Travelers • Invite <span class="mono">TTS-849201</span></span>
+          </div>
+          <span class="snapshot-status">Active Ledger</span>
+        </div>
+
+        <div class="snapshot-rows">
+          <div class="snapshot-row">
+            <div class="snapshot-row-label">
+              <span class="snapshot-row-title">Homestay &amp; Breakfast</span>
+              <span class="snapshot-row-sub">Split equally • Paid by Rohan</span>
+            </div>
+            <span class="snapshot-amount">₹14,500</span>
+          </div>
+
+          <div class="snapshot-row">
+            <div class="snapshot-row-label">
+              <span class="snapshot-row-title">SUV Fuel &amp; Fastag</span>
+              <span class="snapshot-row-sub">Shares (2x driver) • Paid by Meera</span>
+            </div>
+            <span class="snapshot-amount">₹4,860</span>
+          </div>
+
+          <div class="snapshot-row">
+            <div class="snapshot-row-label">
+              <span class="snapshot-row-title">Your Net Balance</span>
+              <span class="snapshot-row-sub">1-Tap UPI ready with prefilled INR</span>
+            </div>
+            <span class="snapshot-amount">₹1,940</span>
+          </div>
+        </div>
+
+        <div class="snapshot-footer">
+          <span>UPI Auto-Detect</span>
+          <div class="upi-chips">
+            <span class="upi-chip">GPay</span>
+            <span class="upi-chip">PhonePe</span>
+            <span class="upi-chip">Paytm</span>
+            <span class="upi-chip">BHIM</span>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- 3. Interactive Trip Invite Join Card -->
+    <section id="join-trip" class="glass-card invite-card" aria-labelledby="join-heading">
+      <!-- Dynamic URL Invite Banner -->
+      <div id="invite-banner" class="invite-banner" role="region" aria-live="polite">
+        <div class="invite-banner-left">
+          <span class="invite-banner-title">You&#39;re Invited to Join a Trip!</span>
+          <span id="banner-code-display" class="invite-banner-code">TTS-XXXXXX</span>
+        </div>
+        <button type="button" id="banner-copy-btn" class="btn btn-primary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          Copy Invite Code
+        </button>
+      </div>
+
+      <div class="invite-header">
+        <h2 id="join-heading" class="section-title">Join a Group Trip</h2>
+        <p class="section-subtitle">
+          Paste or type your trip invite code below (<span class="mono">TTS-XXXXXX</span>) to open it directly in the Android app or join via web fallback.
+        </p>
+      </div>
+
+      <div class="invite-controls">
+        <label class="invite-input-wrap" for="invite-code-input">
+          <input id="invite-code-input" class="invite-input" type="text" inputmode="text" autocomplete="off" spellcheck="false" placeholder="TTS-XXXXXX" aria-label="Trip invite code">
+          <button type="button" id="inline-copy-btn" class="btn btn-soft" style="min-height: 44px; padding: 8px 14px;">
+            Copy Code
+          </button>
+        </label>
+
+        <div class="invite-btn-row">
+          <a id="open-app-link" href="traveltripsplits://join" class="btn btn-primary">
+            Open in TravelTripSplits App
+          </a>
+          <a id="join-online-link" href="./join.html" class="btn btn-secondary">
+            Join Trip Online (Web Fallback)
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Key App Features Grid -->
+    <section id="features" aria-labelledby="features-heading">
+      <div class="section-head">
+        <h2 id="features-heading" class="section-title">Built for Real Group Travel</h2>
+        <p class="section-subtitle">
+          Every ledger, map pin, RSVP, and settlement flow is designed around how friends and families actually travel across India and abroad.
+        </p>
+      </div>
+
+      <div class="features-grid">
+        <!-- Feature 1 -->
+        <article class="glass-card feature-card">
+          <span class="feature-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="1" x2="12" y2="23"></line>
+              <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+            </svg>
+          </span>
+          <h3 class="feature-title">Smart Expense Splits</h3>
+          <p class="feature-desc">
+            Split bills by Equal, Exact, Percentage, or Shares in INR, with instant deletion sync across all group summaries.
+          </p>
+        </article>
+
+        <!-- Feature 2 -->
+        <article class="glass-card feature-card">
+          <span class="feature-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+          </span>
+          <h3 class="feature-title">1-Tap UPI Settlements</h3>
+          <p class="feature-desc">
+            Automatically detects installed GPay, PhonePe, Paytm, and BHIM apps with the exact settlement amount prefilled.
+          </p>
+        </article>
+
+        <!-- Feature 3 -->
+        <article class="glass-card feature-card">
+          <span class="feature-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+          </span>
+          <h3 class="feature-title">Official India &amp; World Travel Map</h3>
+          <p class="feature-desc">
+            Drop state-level India and country-level World vector pins and watch your Travel Passport counter grow after every trip.
+          </p>
+        </article>
+
+        <!-- Feature 4 -->
+        <article class="glass-card feature-card">
+          <span class="feature-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+              <path d="M9 16l2 2 4-4"></path>
+            </svg>
+          </span>
+          <h3 class="feature-title">Planned / Upcoming Trips</h3>
+          <p class="feature-desc">
+            Plan budgets and track green “Confirmed”, “Interested”, or “Not Coming” WhatsApp RSVPs kept isolated from active ledgers.
+          </p>
+        </article>
+
+        <!-- Feature 5 -->
+        <article class="glass-card feature-card">
+          <span class="feature-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+            </svg>
+          </span>
+          <h3 class="feature-title">Magazine PDF &amp; Excel Reports</h3>
+          <p class="feature-desc">
+            Export one-tap shareable magazine-style trip statements and full Excel portfolio backups whenever a trip wraps up.
+          </p>
+        </article>
+
+        <!-- Feature 6 -->
+        <article class="glass-card feature-card">
+          <span class="feature-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+              <circle cx="8.5" cy="8.5" r="1.5"></circle>
+              <polyline points="21 15 16 10 5 21"></polyline>
+            </svg>
+          </span>
+          <h3 class="feature-title">Circular &amp; Banner Trip Photos</h3>
+          <p class="feature-desc">
+            Drag, zoom, and crop circular profile avatars and wide trip cover banners right inside the app before sharing.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. Membership Plans Summary Strip -->
+    <section id="plans" class="glass-card plans-card" aria-labelledby="plans-heading">
+      <div class="plans-top">
+        <div>
+          <h2 id="plans-heading" class="section-title">Membership Plans</h2>
+          <p class="section-subtitle">
+            Start free with full trip ledgers and vector maps, or upgrade to Ad-Free Pro tiers configurable by Admin.
+          </p>
+        </div>
+        <div class="free-plan-pill">
+          Free Plan • Ad-supported, full trip ledger &amp; maps
+        </div>
+      </div>
+
+      <div class="plans-grid">
+        <div class="plan-tier">
+          <div class="plan-label-row">
+            <span class="plan-name">1 Month Pro</span>
+          </div>
+          <div class="plan-price">₹99</div>
+          <p class="plan-note">Ad-free experience for a single getaway.</p>
+        </div>
+
+        <div class="plan-tier">
+          <div class="plan-label-row">
+            <span class="plan-name">6 Months Pro</span>
+          </div>
+          <div class="plan-price">₹299</div>
+          <p class="plan-note">Ideal for seasonal weekend &amp; festival trips.</p>
+        </div>
+
+        <div class="plan-tier">
+          <div class="plan-label-row">
+            <span class="plan-name">1 Year Pro</span>
+          </div>
+          <div class="plan-price">₹399</div>
+          <p class="plan-note">Full year of ad-free splits &amp; exports.</p>
+        </div>
+
+        <div class="plan-tier is-featured">
+          <div class="plan-label-row">
+            <span class="plan-name">Lifetime Pro Access</span>
+            <span class="plan-tag">Best Value</span>
+          </div>
+          <div class="plan-price">₹599</div>
+          <p class="plan-note">One-time unlock, zero recurring fees.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 3-Step Quick Install Guide -->
+    <section id="install-guide" aria-labelledby="install-heading">
+      <div class="section-head">
+        <h2 id="install-heading" class="section-title">3-Step Quick Install Guide for New Travelers</h2>
+        <p class="section-subtitle">
+          Get TravelTripSplits <span class="mono">v4.1.6</span> running on your Android phone in under a minute.
+        </p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="glass-card step-card">
+          <span class="step-num">01</span>
+          <h3 class="step-title">Download the APK</h3>
+          <p class="step-desc">
+            Tap <strong>“Download Android APK (v4.1.6)”</strong> above to save the verified build to your phone.
+          </p>
+        </div>
+
+        <div class="glass-card step-card">
+          <span class="step-num">02</span>
+          <h3 class="step-title">Install on Android</h3>
+          <p class="step-desc">
+            Open <span class="inline-code">TravelTripSplits-v4.1.6.apk</span> and tap <strong>“Install”</strong> (allow browser install permission once if prompted).
+          </p>
+        </div>
+
+        <div class="glass-card step-card">
+          <span class="step-num">03</span>
+          <h3 class="step-title">Sign In &amp; Join Trip</h3>
+          <p class="step-desc">
+            Sign in with Google &amp; your Mobile Number, set your quick PIN, and tap <strong>“Join Trip”</strong> with your invite code.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. Clean Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        TravelTripSplits <span class="mono">v4.1.6</span> • Coastal Horizon &amp; Emerald Fintech
+      </div>
+      <div class="footer-links">
+        <a href="./join.html" id="footer-join-link" class="footer-link">Invite Join</a>
+        <a href="./privacy.html" class="footer-link">Privacy</a>
+        <a href="#download" class="footer-link">Download APK</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
+    <span id="toast-message">Invite code copied!</span>
+  </div>
+
+  <script>
+    (function () {
+      var codeInput = document.getElementById('invite-code-input');
+      var banner = document.getElementById('invite-banner');
+      var bannerCodeDisplay = document.getElementById('banner-code-display');
+      var bannerCopyBtn = document.getElementById('banner-copy-btn');
+      var inlineCopyBtn = document.getElementById('inline-copy-btn');
+      var openAppLink = document.getElementById('open-app-link');
+      var joinOnlineLink = document.getElementById('join-online-link');
+      var heroOpenApp = document.getElementById('hero-open-app');
+      var footerJoinLink = document.getElementById('footer-join-link');
+      var toast = document.getElementById('toast');
+      var toastMessage = document.getElementById('toast-message');
+      var toastTimer = null;
+
+      function sanitizeCode(raw) {
+        if (!raw) return '';
+        return String(raw).trim().toUpperCase().replace(/[^A-Z0-9-]/g, '');
+      }
+
+      function extractCodeFromLocation() {
+        try {
+          var params = new URLSearchParams(window.location.search);
+          var fromQuery = params.get('code') || params.get('inviteCode');
+          if (fromQuery) {
+            return sanitizeCode(fromQuery);
+          }
+
+          var pathMatch = window.location.pathname.match(/\/join\/([A-Za-z0-9-]+)/i);
+          if (pathMatch && pathMatch[1]) {
+            return sanitizeCode(pathMatch[1]);
+          }
+        } catch (err) {
+          return '';
+        }
+        return '';
+      }
+
+      function showToast(msg) {
+        toastMessage.textContent = msg;
+        toast.classList.add('is-visible');
+        if (toastTimer) {
+          clearTimeout(toastTimer);
+        }
+        toastTimer = setTimeout(function () {
+          toast.classList.remove('is-visible');
+        }, 2600);
+      }
+
+      function updateLinks(code) {
+        var clean = sanitizeCode(code);
+        var encoded = clean ? encodeURIComponent(clean) : '';
+
+        var appUrl = clean ? 'traveltripsplits://join?code=' + encoded : 'traveltripsplits://join';
+        var webUrl = clean ? './join.html?code=' + encoded : './join.html';
+
+        openAppLink.setAttribute('href', appUrl);
+        joinOnlineLink.setAttribute('href', webUrl);
+        heroOpenApp.setAttribute('href', appUrl);
+        footerJoinLink.setAttribute('href', webUrl);
+
+        if (clean) {
+          bannerCodeDisplay.textContent = clean;
+        }
+      }
+
+      function copyCode(code) {
+        var clean = sanitizeCode(code);
+        if (!clean) {
+          showToast('Enter an invite code first (e.g. TTS-849201).');
+          codeInput.focus();
+          return;
+        }
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(clean).then(function () {
+            showToast('Copied ' + clean + ' to clipboard');
+          }).catch(function () {
+            fallbackCopy(clean);
+          });
+        } else {
+          fallbackCopy(clean);
+        }
+      }
+
+      function fallbackCopy(text) {
+        var temp = document.createElement('textarea');
+        temp.value = text;
+        temp.setAttribute('readonly', '');
+        temp.style.position = 'fixed';
+        temp.style.opacity = '0';
+        document.body.appendChild(temp);
+        temp.select();
+        try {
+          document.execCommand('copy');
+          showToast('Copied ' + text + ' to clipboard');
+        } catch (err) {
+          showToast('Copy failed. Please copy ' + text + ' manually.');
+        }
+        document.body.removeChild(temp);
+      }
+
+      var initialCode = extractCodeFromLocation();
+      if (initialCode) {
+        codeInput.value = initialCode;
+        banner.classList.add('is-visible');
+        updateLinks(initialCode);
+      } else {
+        updateLinks('');
+      }
+
+      codeInput.addEventListener('input', function () {
+        var clean = sanitizeCode(codeInput.value);
+        if (codeInput.value !== clean) {
+          codeInput.value = clean;
+        }
+        updateLinks(clean);
+      });
+
+      bannerCopyBtn.addEventListener('click', function () {
+        copyCode(codeInput.value || bannerCodeDisplay.textContent);
+      });
+
+      inlineCopyBtn.addEventListener('click', function () {
+        copyCode(codeInput.value);
+      });
+    })();
+  </script>
+
+
+</body></html>
