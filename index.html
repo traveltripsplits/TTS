@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TravelTripSplits — Group Expense Splitting, Route Maps &amp; Web Portal</title>
+  <meta name="description" content="Split group travel expenses in INR, settle instantly via UPI, coordinate trip calendars and live OSRM road routes, track visited places on official India and World maps, and join shared trips.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #047857;
+      --primary-dark: #065f46;
+      --primary-light: #10b981;
+      --teal: #0d9488;
+      --mint-bg: #d1fae5;
+      --mint-ink: #064e3b;
+      --slate: #1e293b;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --surface: rgba(255, 255, 255, 0.96);
+      --surface-solid: #ffffff;
+      --surface-subtle: #f4f7f6;
+      --border: #d5e2dd;
+      --bg-grad:
+        radial-gradient(circle at 8% 6%, #d1fae5 0%, transparent 40%),
+        radial-gradient(circle at 92% 14%, #ccfbf1 0%, transparent 38%),
+        linear-gradient(180deg, #f7faf9 0%, #eff5f3 58%, #e6eeec 100%);
+      --display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
+      --shadow-card: 0 14px 36px rgba(6, 78, 59, 0.07);
+    }
+    html[data-theme="dark"] {
+      --primary: #10b981;
+      --primary-dark: #059669;
+      --primary-light: #34d399;
+      --teal: #14b8a6;
+      --mint-bg: rgba(16, 185, 129, 0.16);
+      --mint-ink: #6ee7b7;
+      --slate: #e2e8f0;
+      --text: #f8fafc;
+      --text-secondary: #94a3b8;
+      --surface: rgba(17, 28, 45, 0.94);
+      --surface-solid: #111c2d;
+      --surface-subtle: #162235;
+      --border: #233349;
+      --bg-grad:
+        radial-gradient(circle at 12% 8%, rgba(16, 185, 129, 0.16) 0%, transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(14, 165, 233, 0.14) 0%, transparent 40%),
+        linear-gradient(180deg, #09101d 0%, #0d1726 55%, #111c2d 100%);
+      --shadow-card: 0 16px 40px rgba(0, 0, 0, 0.38);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      color: var(--text);
+      background: var(--bg-grad);
+      min-height: 100vh;
+      line-height: 1.55;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+      transition: background 0.25s ease, color 0.2s ease;
+    }
+    .atlas-bg {
+      background-image:
+        linear-gradient(to right, rgba(4, 120, 87, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(4, 120, 87, 0.03) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 16px 64px;
+    }
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 12px 18px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      margin-bottom: 24px;
+      position: sticky;
+      top: 12px;
+      z-index: 30;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #047857 0%, #0d9488 55%, #0f172a 100%);
+      color: #fff;
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 14px rgba(4, 120, 87, 0.28);
+      letter-spacing: -0.3px;
+    }
+    .brand-title {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: -0.3px;
+    }
+    .brand-sub {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .nav-links a,
+    .theme-toggle {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 12px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid transparent;
+      background: transparent;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .nav-links a:hover,
+    .theme-toggle:hover {
+      color: var(--primary);
+      background: var(--mint-bg);
+    }
+    .nav-portal-btn {
+      background: var(--primary) !important;
+      color: #ffffff !important;
+      font-weight: 700 !important;
+      padding: 8px 16px !important;
+      box-shadow: 0 4px 14px rgba(4, 120, 87, 0.24);
+    }
+    .nav-portal-btn:hover {
+      background: var(--primary-dark) !important;
+      color: #ffffff !important;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 20px;
+      align-items: stretch;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 860px) {
+      .hero-grid { grid-template-columns: 1fr; }
+    }
+    .glass-card {
+      background: var(--surface);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px 24px;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--mint-bg);
+      color: var(--mint-ink);
+      margin-bottom: 12px;
+    }
+    h1, h2, h3 {
+      font-family: var(--display);
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 700;
+      line-height: 1.14;
+      letter-spacing: -0.6px;
+    }
+    .lead {
+      color: var(--text-secondary);
+      font-size: 15.5px;
+      margin: 0 0 22px;
+    }
+    .atlas-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin: 0 0 22px;
+      padding: 12px;
+      border-radius: 16px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+    }
+    @media (max-width: 640px) {
+      .atlas-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .atlas-stat {
+      text-align: left;
+      padding: 4px 6px;
+    }
+    .atlas-stat-val {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--primary);
+    }
+    .atlas-stat-lbl {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+    .cta-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 13px 20px;
+      border-radius: 15px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.12s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn:active { transform: scale(0.99); }
+    .btn-primary {
+      background: linear-gradient(135deg, #047857 0%, #059669 100%);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(4, 120, 87, 0.28);
+    }
+    .btn-primary:hover { background: #065f46; }
+    .btn-secondary {
+      background: var(--surface-solid);
+      color: var(--primary);
+      border: 2px solid var(--primary);
+    }
+    .btn-secondary:hover { background: var(--mint-bg); }
+    .btn-dark {
+      background: #0f172a;
+      color: #ffffff;
+    }
+    html[data-theme="dark"] .btn-dark {
+      background: #1e293b;
+      border: 1px solid #334155;
+    }
+    .invite-banner {
+      background: var(--mint-bg);
+      border: 1.5px solid var(--primary-light);
+      border-radius: 18px;
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+    .invite-code-value {
+      font-family: var(--mono);
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: var(--mint-ink);
+      margin: 6px 0 10px;
+    }
+    .code-input-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .code-input {
+      flex: 1;
+      min-height: 48px;
+      padding: 10px 14px;
+      border-radius: 13px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-solid);
+      font-family: var(--mono);
+      font-size: 15px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text);
+      outline: none;
+    }
+    .code-input:focus { border-color: var(--primary); }
+    .btn-copy {
+      min-height: 48px;
+      padding: 0 16px;
+      border-radius: 13px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-solid);
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text);
+    }
+    .btn-copy:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--mint-bg);
+    }
+    .meta-caption {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin: 12px 0 0;
+    }
+    .portal-status {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      display: none;
+    }
+    .portal-status.visible { display: block; }
+    .section-title {
+      font-size: 23px;
+      font-weight: 700;
+      margin: 30px 0 14px;
+      letter-spacing: -0.35px;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
+    }
+    .feature-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary-light);
+    }
+    .feature-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--mint-bg);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+    .feature-card h3 {
+      margin: 12px 0 6px;
+      font-size: 16.5px;
+      font-weight: 700;
+    }
+    .feature-card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+    .plan-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 14px;
+      text-align: center;
+    }
+    .plan-card.highlight {
+      border-color: var(--primary);
+      background: linear-gradient(180deg, var(--mint-bg) 0%, var(--surface-solid) 68%);
+    }
+    .plan-price {
+      font-family: var(--mono);
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 6px 0 4px;
+      font-variant-numeric: tabular-nums;
+    }
+    .steps-card ol {
+      margin: 10px 0 0;
+      padding-left: 20px;
+    }
+    .steps-card li {
+      margin-bottom: 9px;
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+    .footer {
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 13px;
+      margin-top: 36px;
+    }
+    .footer a {
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      opacity: 0;
+      transition: opacity 0.25s;
+      pointer-events: none;
+      z-index: 99;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body class="atlas-bg">
+  <div class="container">
+    <nav class="nav">
+      <a class="brand" href="#top">
+        <div class="brand-mark">TTS</div>
+        <div>
+          <div class="brand-title">TravelTripSplits</div>
+          <div class="brand-sub">Crisp Travel Atlas &amp; Expense Sync</div>
+        </div>
+      </a>
+      <div class="nav-links">
+        <a href="#download">Download APK</a>
+        <a href="#join">Join Trip</a>
+        <a href="#features">Modules</a>
+        <a href="#plans" id="nav-plans-link">Plans</a>
+        <button class="theme-toggle" id="theme-toggle-btn" type="button" aria-label="Toggle color theme">Dark Mode</button>
+        <a class="nav-portal-btn" id="nav-portal-btn" href="./app.html">Open Web Portal</a>
+      </div>
+    </nav>
+
+    <section class="hero-grid" id="top">
+      <div class="glass-card" id="download">
+        <span class="pill">Emerald Travel Atlas &bull; Real-Time Cloud Sync</span>
+        <h1 id="hero-title">Split Group Travel Expenses Without Awkward Math.</h1>
+        <p class="lead" id="hero-subtitle">
+          Organize shared trips in INR, settle via UPI in one tap, generate live road routes from source to return with car/flight modes &amp; leg distances, stamp official India &amp; World maps, and export rich trip reports.
+        </p>
+
+        <div class="atlas-strip">
+          <div class="atlas-stat">
+            <div class="atlas-stat-val">OSRM Live</div>
+            <div class="atlas-stat-lbl">Road Routes &amp; km</div>
+          </div>
+          <div class="atlas-stat">
+            <div class="atlas-stat-val">36 States</div>
+            <div class="atlas-stat-lbl">India + World Maps</div>
+          </div>
+          <div class="atlas-stat">
+            <div class="atlas-stat-val">4 Modes</div>
+            <div class="atlas-stat-lbl">Equal, Exact, %, Share</div>
+          </div>
+          <div class="atlas-stat">
+            <div class="atlas-stat-val">PIN Vault</div>
+            <div class="atlas-stat-lbl">PBKDF2 + Google Sync</div>
+          </div>
+        </div>
+
+        <div class="cta-stack">
+          <a class="btn btn-primary" id="apk-download-btn" href="https://github.com/traveltripsplits/TTS/releases/latest" target="_blank" rel="noopener">
+            Download Latest Android APK
+          </a>
+          <a class="btn btn-secondary" id="open-portal-hero-btn" href="./app.html">
+            Launch Live Web Portal (Google Sign-In)
+          </a>
+          <a class="btn btn-dark" id="open-app-hero-btn" href="traveltripsplits://join">
+            Open Installed Android App
+          </a>
+        </div>
+        <p class="meta-caption" id="apk-source-caption">
+          Requires Android 8.0+ &bull; Google Sign-In + 4/6-digit PIN Vault &bull; Latest APK linked from GitHub Releases
+        </p>
+      </div>
+
+      <div class="glass-card" id="join">
+        <span class="pill">Trip Invitation Hub</span>
+        <div id="invite-detected-box" class="invite-banner" style="display:none;">
+          <div style="font-size:12px; font-weight:700; color:var(--mint-ink); text-transform:uppercase; letter-spacing:0.8px;">
+            You're Invited to a Trip
+          </div>
+          <div class="invite-code-value" id="display-invite-code">TTS-XXXXXX</div>
+          <button class="btn-copy" onclick="copyInviteCode()" type="button">
+            Copy Invite Code
+          </button>
+        </div>
+
+        <label for="invite-code-input" style="display:block; font-size:13px; font-weight:600; margin-bottom:6px;">
+          Enter or Verify Trip Invite Code
+        </label>
+        <div class="code-input-row">
+          <input id="invite-code-input" class="code-input" type="text" placeholder="TTS-XXXXXX" maxlength="20" oninput="syncInviteLinks(this.value)">
+          <button class="btn-copy" type="button" onclick="copyInviteCode()">Copy</button>
+        </div>
+
+        <div class="cta-stack">
+          <a class="btn btn-dark" id="open-app-join-btn" href="traveltripsplits://join">
+            Open Trip in Installed App
+          </a>
+          <a class="btn btn-primary" id="web-portal-join-btn" href="./app.html#join">
+            Join in Web Portal (Gmail + PIN)
+          </a>
+          <a class="btn btn-secondary" id="web-join-btn" href="./join.html">
+            Quick Web Trip Join
+          </a>
+        </div>
+        <div id="portal-stage-notice" class="portal-status"></div>
+      </div>
+    </section>
+
+    <h2 class="section-title" id="features">Built for Real Indian &amp; Global Group Trips</h2>
+    <section class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon" aria-hidden="true">💸</div>
+        <h3>Accurate Expense &amp; Share Ledgers</h3>
+        <p>Track member paid totals vs actual shares separately across Equal, Exact, Percentage, and Shares splits with instant net settlement clarity.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" aria-hidden="true">🚗</div>
+        <h3>Live Road Route Generator</h3>
+        <p>Select any trip, set your source, add stops &amp; return, pick Car/Bike/Train/Flight/Walk per leg, and view OSRM road paths with leg-to-leg distances in km.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" aria-hidden="true">🗺️</div>
+        <h3>Interactive Travel Passport</h3>
+        <p>Official India map covering all 36 states &amp; UTs plus World country stamps synced from completed trips with interactive region journal notes.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" aria-hidden="true">📅</div>
+        <h3>Seamless Trip Calendar</h3>
+        <p>Instant month grid highlighting active and upcoming trips, tagging multiple destinations per date with quick group discussion and call shortcuts.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" aria-hidden="true">📲</div>
+        <h3>1-Tap UPI Settlements</h3>
+        <p>Open pre-filled GPay, PhonePe, Paytm, or BHIM payment requests and share crisp WhatsApp settlement reminders with verified member totals.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" aria-hidden="true">🧾</div>
+        <h3>Upgraded Summary &amp; PDF Reports</h3>
+        <p>Inspect category charts, member Paid vs Share tables, route timelines, and export clean printable PDF highlights reports with live database totals.</p>
+      </div>
+    </section>
+
+    <section id="plans-section">
+      <h2 class="section-title" id="plans">Flexible Plans — Free Forever or Ad-Free Pro</h2>
+      <section class="plans-grid">
+        <div class="plan-card">
+          <div class="pill" style="margin-bottom:6px;">Standard</div>
+          <div style="font-weight:700;">Free Plan</div>
+          <div class="plan-price">₹0</div>
+          <div style="font-size:12.5px; color:var(--text-secondary);">Full splitting, maps, calendar, and reports supported by light ads.</div>
+        </div>
+        <div class="plan-card">
+          <div class="pill" style="margin-bottom:6px;">Starter</div>
+          <div style="font-weight:700;">1 Month Pro</div>
+          <div class="plan-price">₹99</div>
+          <div style="font-size:12.5px; color:var(--text-secondary);">30 days ad-free experience via Play Billing or UPI.</div>
+        </div>
+        <div class="plan-card">
+          <div class="pill" style="margin-bottom:6px;">Save 50%</div>
+          <div style="font-weight:700;">6 Months Pro</div>
+          <div class="plan-price">₹299</div>
+          <div style="font-size:12.5px; color:var(--text-secondary);">Half a year of seamless ad-free trip management.</div>
+        </div>
+        <div class="plan-card highlight">
+          <div class="pill" style="margin-bottom:6px;">Best Value</div>
+          <div style="font-weight:700;">1 Year Pro</div>
+          <div class="plan-price">₹399</div>
+          <div style="font-size:12.5px; color:var(--text-secondary);">365 days ad-free access — only ₹33/month.</div>
+        </div>
+        <div class="plan-card highlight">
+          <div class="pill" style="margin-bottom:6px;">Lifetime</div>
+          <div style="font-weight:700;">Lifetime Pro</div>
+          <div class="plan-price">₹599</div>
+          <div style="font-size:12.5px; color:var(--text-secondary);">Pay once, remove ads forever across updates.</div>
+        </div>
+      </section>
+    </section>
+
+    <section class="glass-card steps-card">
+      <h2 style="margin:0 0 6px; font-size:19px;">How New Travelers Install &amp; Join in 60 Seconds</h2>
+      <ol>
+        <li>Tap <strong>Download Latest Android APK</strong> above to get the latest release directly from GitHub Releases, or tap <strong>Launch Live Web Portal</strong> to open directly in your browser.</li>
+        <li>On Android, allow installing from your browser once if prompted by Android Security, then tap <strong>Install</strong>.</li>
+        <li>Sign in with Google + your mobile number, create or unlock your 4/6-digit PIN Vault, and open your shared trip immediately.</li>
+      </ol>
+    </section>
+
+    <footer class="footer">
+      TravelTripSplits &bull; Hosted on GitHub Pages &bull;
+      <a href="https://github.com/traveltripsplits/TTS/releases/latest" target="_blank" rel="noopener">Latest Android Release</a> &bull;
+      <a id="footer-portal-link" href="./app.html">Web Portal</a>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast">Copied to clipboard</div>
+
+  <script>
+    const GITHUB_LATEST_RELEASE_PAGE = 'https://github.com/traveltripsplits/TTS/releases/latest';
+    const GITHUB_LATEST_RELEASE_API = 'https://api.github.com/repos/traveltripsplits/TTS/releases/latest';
+    const FIRESTORE_PUBLIC_CONFIG_URL = 'https://firestore.googleapis.com/v1/projects/gen-lang-client-0112144976/databases/ai-studio-android-traveltr-669e6248-fd4f-469b-a04f-607e61c2ddbd/documents/config/appPublic';
+
+    let portalAvailable = true;
+
+    function applySavedTheme() {
+      const saved = localStorage.getItem('tts_landing_theme');
+      // Default appearance is Light for all users unless toggled
+      const theme = saved === 'dark' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', theme);
+      const btn = document.getElementById('theme-toggle-btn');
+      if (btn) btn.textContent = theme === 'dark' ? 'Light Mode' : 'Dark Mode';
+    }
+
+    document.getElementById('theme-toggle-btn').addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      const next = current === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('tts_landing_theme', next);
+      applySavedTheme();
+    });
+
+    function setBillingVisibility(enabled) {
+      const visible = enabled !== false;
+      const navLink = document.getElementById('nav-plans-link');
+      const section = document.getElementById('plans-section');
+      if (navLink) navLink.style.display = visible ? '' : 'none';
+      if (section) section.style.display = visible ? '' : 'none';
+    }
+
+    async function syncPublicBillingConfig() {
+      const cached = localStorage.getItem('tts_public_billing_enabled');
+      if (cached === 'false') setBillingVisibility(false);
+      try {
+        const res = await fetch(FIRESTORE_PUBLIC_CONFIG_URL, { cache: 'no-store' });
+        if (!res.ok) return;
+        const doc = await res.json();
+        const fields = doc && doc.fields ? doc.fields : {};
+        if (fields.billingEnabled && typeof fields.billingEnabled.booleanValue === 'boolean') {
+          const enabled = fields.billingEnabled.booleanValue;
+          localStorage.setItem('tts_public_billing_enabled', enabled ? 'true' : 'false');
+          setBillingVisibility(enabled);
+        }
+      } catch (_) {}
+    }
+
+    function resolveInitialCode() {
+      const params = new URLSearchParams(window.location.search);
+      const q = params.get('code') || params.get('inviteCode') || params.get('tripCode');
+      if (q) return q.trim().toUpperCase();
+      const parts = window.location.pathname.split('/').filter(Boolean);
+      const idx = parts.indexOf('join');
+      if (idx !== -1 && parts[idx + 1] && !parts[idx + 1].endsWith('.html')) {
+        return parts[idx + 1].trim().toUpperCase();
+      }
+      return '';
+    }
+
+    function syncInviteLinks(rawCode) {
+      const code = (rawCode || '').trim().toUpperCase();
+      const detectedBox = document.getElementById('invite-detected-box');
+      const displayEl = document.getElementById('display-invite-code');
+      const openAppHero = document.getElementById('open-app-hero-btn');
+      const openAppJoin = document.getElementById('open-app-join-btn');
+      const webJoinBtn = document.getElementById('web-join-btn');
+      const webPortalJoinBtn = document.getElementById('web-portal-join-btn');
+      const openPortalHeroBtn = document.getElementById('open-portal-hero-btn');
+
+      if (code) {
+        detectedBox.style.display = 'block';
+        displayEl.textContent = code;
+        const deepLink = 'traveltripsplits://join?code=' + encodeURIComponent(code);
+        const portalJoinUrl = './app.html?code=' + encodeURIComponent(code) + '#join';
+        openAppHero.href = deepLink;
+        openAppJoin.href = deepLink;
+        webJoinBtn.href = './join.html?code=' + encodeURIComponent(code);
+        webPortalJoinBtn.href = portalJoinUrl;
+        openPortalHeroBtn.href = portalJoinUrl;
+      } else {
+        detectedBox.style.display = 'none';
+        openAppHero.href = 'traveltripsplits://join';
+        openAppJoin.href = 'traveltripsplits://join';
+        webJoinBtn.href = './join.html';
+        webPortalJoinBtn.href = './app.html#join';
+        openPortalHeroBtn.href = './app.html';
+      }
+    }
+
+    function copyInviteCode() {
+      const val = document.getElementById('invite-code-input').value.trim().toUpperCase();
+      if (!val) {
+        showToast('Enter an invite code first');
+        return;
+      }
+      navigator.clipboard.writeText(val).then(() => {
+        showToast('Invite code ' + val + ' copied!');
+      }).catch(() => {
+        showToast('Code: ' + val);
+      });
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2600);
+    }
+
+    async function resolveLatestGithubReleaseApk() {
+      const apkBtn = document.getElementById('apk-download-btn');
+      const caption = document.getElementById('apk-source-caption');
+      try {
+        const res = await fetch(GITHUB_LATEST_RELEASE_API, {
+          headers: { 'Accept': 'application/vnd.github+json' }
+        });
+        if (!res.ok) return;
+        const data = await res.json();
+        const assets = Array.isArray(data.assets) ? data.assets : [];
+        const apkAsset = assets.find(a => typeof a.name === 'string' && a.name.toLowerCase().endsWith('.apk'));
+        if (apkAsset && apkAsset.browser_download_url) {
+          apkBtn.href = apkAsset.browser_download_url;
+          apkBtn.setAttribute('download', apkAsset.name);
+          caption.textContent = 'Requires Android 8.0+ • Google Sign-In + 4/6-digit PIN Vault • Direct APK package ready from GitHub Releases';
+        }
+      } catch (_) {
+        apkBtn.href = GITHUB_LATEST_RELEASE_PAGE;
+      }
+    }
+
+    async function probeWebPortalAvailability() {
+      if (window.location.protocol === 'file:') return;
+      const notice = document.getElementById('portal-stage-notice');
+      try {
+        const res = await fetch('./app.html', { method: 'HEAD', cache: 'no-store' });
+        if (!res.ok) {
+          portalAvailable = false;
+        }
+      } catch (_) {
+        portalAvailable = false;
+      }
+
+      if (!portalAvailable) {
+        notice.classList.add('visible');
+        notice.textContent = 'Landing Page Active: Upload the Web Portal files when ready to enable online login and dashboard access.';
+        ['nav-portal-btn', 'open-portal-hero-btn', 'web-portal-join-btn', 'footer-portal-link'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          el.addEventListener('click', (ev) => {
+            if (!portalAvailable) {
+              ev.preventDefault();
+              showToast('Upload the Web Portal files to enable online portal access.');
+            }
+          });
+        });
+      }
+    }
+
+    applySavedTheme();
+    syncPublicBillingConfig();
+    const initialCode = resolveInitialCode();
+    if (initialCode) {
+      document.getElementById('invite-code-input').value = initialCode;
+      document.getElementById('hero-title').textContent = "You're Invited! Join Trip " + initialCode;
+      syncInviteLinks(initialCode);
+    } else {
+      syncInviteLinks('');
+    }
+    resolveLatestGithubReleaseApk();
+    probeWebPortalAvailability();
+  </script>
+</body>
+</html>
