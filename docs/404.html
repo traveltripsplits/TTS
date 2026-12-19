@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TravelTripSplits</title>
+  <script>
+    (function () {
+      var path = window.location.pathname || '/';
+      var search = window.location.search || '';
+      var hash = window.location.hash || '';
+      var parts = path.split('/').filter(Boolean);
+      var repoPrefix = parts.length > 0 && parts[0].toLowerCase() === 'tts' ? '/TTS/' : '/';
+      var joinIdx = parts.indexOf('join');
+      if (joinIdx !== -1 && parts[joinIdx + 1]) {
+        var code = encodeURIComponent(parts[joinIdx + 1].trim().toUpperCase());
+        window.location.replace(repoPrefix + 'index.html?code=' + code);
+        return;
+      }
+      var params = new URLSearchParams(search);
+      if (params.get('code') || params.get('inviteCode')) {
+        window.location.replace(repoPrefix + 'index.html' + search + hash);
+        return;
+      }
+      window.location.replace(repoPrefix + 'index.html' + search + hash);
+    })();
+  </script>
+</head>
+<body>
+  <p style="font-family:sans-serif;text-align:center;padding:32px;">Redirecting to TravelTripSplits...</p>
+</body>
+</html>
