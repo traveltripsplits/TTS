@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Downloading TravelTripSplits APK</title>
+  <meta name="description" content="Direct download for the latest TravelTripSplits Android APK." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root, [data-theme="light"] {
+      --primary: #047857;
+      --primary-hover: #065f46;
+      --primary-soft: #d1fae5;
+      --primary-ink: #064e3b;
+      --bg: #f0fdf4;
+      --bg-card: #ffffff;
+      --border: #d1fae5;
+      --text: #0f172a;
+      --muted: #475569;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      --shadow: 0 20px 50px rgba(4, 120, 87, 0.12);
+    }
+    [data-theme="dark"] {
+      --primary: #10b981;
+      --primary-hover: #059669;
+      --primary-soft: rgba(16, 185, 129, 0.16);
+      --primary-ink: #6ee7b7;
+      --bg: #071410;
+      --bg-card: #0f221b;
+      --border: rgba(16, 185, 129, 0.25);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --danger: #fca5a5;
+      --danger-soft: rgba(185, 28, 28, 0.22);
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(16, 185, 129, 0.18), transparent 42%),
+        radial-gradient(circle at 88% 82%, rgba(13, 148, 136, 0.16), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 32px 26px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .badge {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 14px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #047857, #0d9488);
+      color: #fff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 21px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: -0.5px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+    .status {
+      margin: 0 0 20px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+    .status.error {
+      color: var(--danger);
+      background: var(--danger-soft);
+      padding: 10px 12px;
+      border-radius: 12px;
+    }
+    .spinner {
+      width: 34px;
+      height: 34px;
+      margin: 0 auto 16px;
+      border: 3px solid var(--primary-soft);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .file-chip {
+      display: none;
+      margin: 0 auto 18px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-ink);
+      font-size: 12.5px;
+      font-weight: 600;
+      word-break: break-all;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 18px;
+      border-radius: 14px;
+      border: none;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.12s ease, background 0.15s ease;
+    }
+    .btn:active { transform: scale(0.985); }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      margin-bottom: 10px;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .hint {
+      margin-top: 16px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="badge" aria-hidden="true">TTS</div>
+    <h1 id="dl-title">Preparing Latest APK…</h1>
+    <div class="spinner" id="dl-spinner" aria-hidden="true"></div>
+    <p class="status" id="dl-status">Fetching the newest TravelTripSplits Android installer directly for your device.</p>
+    <div class="file-chip" id="dl-file-chip"></div>
+    <a class="btn btn-primary" id="dl-manual-btn" href="#" style="display:none;">Tap to Download APK</a>
+    <button class="btn btn-primary" id="dl-retry-btn" type="button" style="display:none;">Retry Direct Download</button>
+    <a class="btn btn-secondary" id="dl-open-btn" href="./open.html">Already Installed? Open App</a>
+    <p class="hint">Requires Android 8.0+. Once downloaded, open the file and allow installing from your browser if prompted.</p>
+  </main>
+
+  <script>
+    (function () {
+      const savedTheme = localStorage.getItem('tts_landing_theme');
+      if (savedTheme === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+
+      const RELEASE_API = 'https://api.github.com/repos/traveltripsplits/TTS/releases/latest';
+      const CACHE_KEY = 'tts_latest_apk_asset_v1';
+      const CACHE_TTL_MS = 10 * 60 * 1000;
+
+      const titleEl = document.getElementById('dl-title');
+      const statusEl = document.getElementById('dl-status');
+      const spinnerEl = document.getElementById('dl-spinner');
+      const chipEl = document.getElementById('dl-file-chip');
+      const manualBtn = document.getElementById('dl-manual-btn');
+      const retryBtn = document.getElementById('dl-retry-btn');
+      const openBtn = document.getElementById('dl-open-btn');
+
+      const params = new URLSearchParams(window.location.search);
+      const code = (params.get('code') || params.get('inviteCode') || '').trim().toUpperCase();
+      if (code && openBtn) {
+        openBtn.href = './open.html?code=' + encodeURIComponent(code);
+      }
+
+      function readCachedAsset() {
+        try {
+          const raw = sessionStorage.getItem(CACHE_KEY);
+          if (!raw) return null;
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.url && parsed.url.startsWith('https://') && (Date.now() - (parsed.ts || 0)) < CACHE_TTL_MS) {
+            return parsed;
+          }
+        } catch (_) {}
+        return null;
+      }
+
+      function saveCachedAsset(info) {
+        try { sessionStorage.setItem(CACHE_KEY, JSON.stringify(info)); } catch (_) {}
+      }
+
+      function formatSize(bytes) {
+        const n = Number(bytes || 0);
+        if (!n || n <= 0) return '';
+        return (n / (1024 * 1024)).toFixed(1) + ' MB';
+      }
+
+      async function resolveLatestApk(forceRefresh) {
+        if (!forceRefresh) {
+          const cached = readCachedAsset();
+          if (cached) return cached;
+        }
+        const res = await fetch(RELEASE_API, {
+          headers: { Accept: 'application/vnd.github+json' },
+          cache: 'no-store'
+        });
+        if (!res.ok) {
+          throw new Error(res.status === 403 ? 'Download lookup temporarily busy. Please retry in a moment.' : 'Could not locate the latest APK right now (HTTP ' + res.status + ').');
+        }
+        const data = await res.json();
+        const assets = Array.isArray(data.assets) ? data.assets : [];
+        const apk = assets.find((a) => typeof a.name === 'string' && a.name.toLowerCase().endsWith('.apk') && typeof a.browser_download_url === 'string' && a.browser_download_url.startsWith('https://'));
+        if (!apk) {
+          throw new Error('No downloadable Android APK is published yet.');
+        }
+        const info = {
+          url: apk.browser_download_url,
+          name: apk.name,
+          size: Number(apk.size || 0),
+          ts: Date.now()
+        };
+        saveCachedAsset(info);
+        return info;
+      }
+
+      function triggerDirectDownload(info) {
+        spinnerEl.style.display = 'none';
+        titleEl.textContent = 'Download Started';
+        statusEl.className = 'status';
+        statusEl.textContent = 'Your browser is downloading the latest Android APK directly. Tap below if it does not begin automatically.';
+        const sizeLabel = formatSize(info.size);
+        chipEl.textContent = sizeLabel ? info.name + ' • ' + sizeLabel : info.name;
+        chipEl.style.display = 'inline-block';
+
+        manualBtn.href = info.url;
+        manualBtn.setAttribute('download', info.name);
+        manualBtn.style.display = 'inline-flex';
+        retryBtn.style.display = 'none';
+
+        // Trigger direct binary download (never opens the GitHub release page)
+        const link = document.createElement('a');
+        link.href = info.url;
+        link.setAttribute('download', info.name);
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        setTimeout(() => {
+          window.location.assign(info.url);
+        }, 350);
+      }
+
+      async function run(forceRefresh) {
+        spinnerEl.style.display = 'block';
+        titleEl.textContent = 'Preparing Latest APK…';
+        statusEl.className = 'status';
+        statusEl.textContent = 'Fetching the newest TravelTripSplits Android installer directly for your device.';
+        manualBtn.style.display = 'none';
+        retryBtn.style.display = 'none';
+        chipEl.style.display = 'none';
+        try {
+          const info = await resolveLatestApk(!!forceRefresh);
+          triggerDirectDownload(info);
+        } catch (err) {
+          spinnerEl.style.display = 'none';
+          titleEl.textContent = 'Download Temporarily Unavailable';
+          statusEl.className = 'status error';
+          statusEl.textContent = (err && err.message) ? err.message : 'Unable to start the direct APK download right now. Please try again.';
+          retryBtn.style.display = 'inline-flex';
+        }
+      }
+
+      retryBtn.addEventListener('click', () => run(true));
+      run(false);
+    })();
+  </script>
+</body>
+</html>
